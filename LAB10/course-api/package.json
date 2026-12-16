@@ -1,0 +1,21 @@
+{
+  "name": "course-api",
+  "version": "1.0.0",
+  "description": "Course Management API (Udemy-Style) using Express.js, MongoDB, Docker & CI/CD - Labs 9 & 10",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "jest",
+    "test:api": "node test-api.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mongoose": "^8.13.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.1.0"
+  }
+}
