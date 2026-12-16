@@ -5,8 +5,6 @@ const courseRouter = require("./routes/courseRouter");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const MONGO_URI =
-  process.env.MONGO_URI || "mongodb://127.0.0.1:27017/course-api";
 
 // Built-in middleware to parse JSON bodies
 app.use(express.json());
@@ -31,9 +29,26 @@ app.use((req, res) => {
 });
 
 // Connect to MongoDB and start the server
+const connectDatabase = async () => {
+  if (process.env.MONGO_URI) {
+    await mongoose.connect(process.env.MONGO_URI);
+    return;
+  }
+
+  try {
+    await mongoose.connect("mongodb://127.0.0.1:27017/course-api", {
+      serverSelectionTimeoutMS: 2000,
+    });
+  } catch {
+    const { MongoMemoryServer } = require("mongodb-memory-server");
+    const mongoServer = await MongoMemoryServer.create();
+    await mongoose.connect(mongoServer.getUri(), { dbName: "course-api" });
+  }
+};
+
 const startServer = async () => {
   try {
-    await mongoose.connect(MONGO_URI);
+    await connectDatabase();
     console.log("Successful Connection to MongoDB");
 
     app.listen(PORT, () => {
